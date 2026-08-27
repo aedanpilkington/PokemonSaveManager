@@ -1,0 +1,17 @@
+node_modules/
+dist/
+release/
+.DS_Store
+*.log
+
+# Runtime data belongs in Electron's per-user app-data directory.
+data/settings.json
+data/saveSprites.json
+data/NuzlockeData/
+data/SoulLinkData/
+
+# Emulator saves and local save libraries must never be published.
+Citra Saves/
+*.sav
+*.dsv
+*.mln

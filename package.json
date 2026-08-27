@@ -1,0 +1,58 @@
+{
+  "name": "pokemon-save-manager",
+  "productName": "Pokemon Save Manager",
+  "version": "1.0.1",
+  "description": "A desktop Pokemon save launcher with Soul Link and Nuzlocke tracking.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check app/renderer.js",
+    "test": "npm run check && node --test tests/*.test.js",
+    "pack": "npm test && electron-builder --dir",
+    "dist": "npm test && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.pokemonsavemanager.desktop",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "app/**/*",
+      "lib/**/*",
+      "media/**/*",
+      "data/pokemon.json",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "!tests/**/*",
+      "!data/settings.json",
+      "!data/saveSprites.json",
+      "!data/NuzlockeData/**/*",
+      "!data/SoulLinkData/**/*",
+      "!**/.DS_Store"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "category": "Utility",
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

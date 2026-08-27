@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Pokemon Save Manager</title>
+  <link rel="stylesheet" href="./global.css" />
+</head>
+<body>
+
+<!-- Screen 1 -->
+<div id="screen-welcome" class="screen active welcome-screen">
+  <div class="welcome-media-layer" aria-hidden="true">
+    <img
+      class="welcome-background-gif"
+      src="../media/beach.gif"
+      alt="" />
+    <div class="welcome-media-overlay"></div>
+    <div class="welcome-media-grid"></div>
+    <div class="welcome-media-orbs">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="welcome-content">
+    <div class="screen-theme-bar welcome-theme-bar">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+
+    <div class="welcome-copy">
+      <div class="welcome-badge">Pokemon Save Manager</div>
+      <div class="welcome-generation-row">
+        <span>Gen I</span>
+        <span>Gen II</span>
+        <span>Gen III</span>
+        <span>Gen IV</span>
+        <span>Gen V</span>
+        <span>Gen VI</span>
+        <span>Gen VII</span>
+      </div>
+      <h1>Every run. Every region. One launcher.</h1>
+      <p class="description">
+        Start by pointing the app at your save library and emulator folder, then swap saves,
+        track Soul Link pairs and manage Nuzlocke runs without touching raw files.
+      </p>
+
+      <div class="welcome-actions">
+        <button id="welcomeNext" class="primary">Get Started</button>
+        <div class="welcome-note">
+          Built for quick switching.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen-main" class="screen">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <div class="app-sidebar-brand">
+        <div class="app-sidebar-kicker">Launcher</div>
+        <h2>Pokemon Save Manager</h2>
+        <p>Future-ready for Citra, melonDS, and beyond.</p>
+      </div>
+
+      <nav class="app-sidebar-nav">
+        <div class="app-sidebar-label">Emulators</div>
+        <div id="sidebarEmulatorList" class="sidebar-emulator-list"></div>
+        <p id="sidebarEmulatorEmpty" class="sidebar-empty">Add an emulator in Settings.</p>
+        <button id="navSettings" class="sidebar-nav-button">Settings</button>
+      </nav>
+
+      <div class="app-sidebar-meta">
+        <div class="app-sidebar-label">Current focus</div>
+        <div id="sidebarProfileName" class="app-sidebar-value">Trainer</div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <div class="app-main-topbar">
+        <div>
+          <div class="app-main-kicker">Main Screen</div>
+          <h1 id="dashboardGreeting">Welcome back, Trainer.</h1>
+        </div>
+
+        <label class="theme-toggle-pill">
+          <div class="toggle">
+            <input type="checkbox" class="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </div>
+          <span>Dark mode</span>
+        </label>
+      </div>
+
+      <section id="panelHome" class="app-panel active">
+        <div class="home-library">
+          <div class="home-library-header">
+            <div>
+              <div id="homePlatformKicker" class="dashboard-pill">Citra</div>
+              <h2 id="homePlatformTitle">Pokemon games</h2>
+              <p id="homePlatformSubtitle">
+                Choose a game to see the saves linked to it. Save routing stays tied to the game,
+                not the emulator.
+              </p>
+            </div>
+
+            <div class="dashboard-actions">
+              <button id="dashboardOpenLibrary" class="primary">Manage Saves</button>
+              <button id="dashboardGoSettings" class="secondary">Settings</button>
+            </div>
+          </div>
+
+          <div id="homeSaveSummary" class="home-save-summary">Loading save library...</div>
+          <div id="homeGameGrid" class="home-game-grid"></div>
+        </div>
+      </section>
+
+      <section id="panelSettings" class="app-panel">
+        <div class="settings-page-header">
+          <div class="settings-page-title">
+            <button id="settingsBack" class="page-back-button secondary" type="button" aria-label="Go back">
+              <span aria-hidden="true">←</span>
+              <span>Back</span>
+            </button>
+            <div>
+              <div class="app-main-kicker">Configuration</div>
+              <h2>Settings</h2>
+              <p>Set up where saves live, how games receive them, and which emulator should open.</p>
+            </div>
+          </div>
+          <div class="settings-page-actions">
+            <label class="theme-toggle-pill">
+              <div class="toggle">
+                <input type="checkbox" class="dark-mode-toggle" />
+                <span class="toggle-slider"></span>
+              </div>
+              <span>Dark mode</span>
+            </label>
+            <button id="settingsOpenGuide" class="secondary" type="button">Setup Guide</button>
+            <button id="saveMainSettings" class="primary" type="button">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="dashboard-card settings-guide-card">
+          <div class="settings-card-header">
+            <div>
+              <div class="app-main-kicker">Setup checklist</div>
+              <h3>Get ready to launch a save</h3>
+            </div>
+            <span id="settingsCompletionBadge" class="status-pill">0 of 3 ready</span>
+          </div>
+          <p class="settings-support-copy">
+            Complete these once. The app stores your saves in the library, copies the selected save
+            to the game's active route, and then starts your chosen emulator.
+          </p>
+          <div class="settings-checklist">
+            <div id="setupLibraryCheck" class="settings-check-item">
+              <span class="settings-check-icon" aria-hidden="true">1</span>
+              <div><strong>Choose a save library</strong><span>A folder owned by this app where your named saves are kept.</span></div>
+            </div>
+            <div id="setupRouteCheck" class="settings-check-item">
+              <span class="settings-check-icon" aria-hidden="true">2</span>
+              <div><strong>Add a game save route</strong><span>The folder the game reads its current save from.</span></div>
+            </div>
+            <div id="setupEmulatorCheck" class="settings-check-item">
+              <span class="settings-check-icon" aria-hidden="true">3</span>
+              <div><strong>Register an emulator</strong><span>The app or .exe that should launch after the save is activated.</span></div>
+            </div>
+          </div>
+          <p id="settingsSaveStatus" class="settings-save-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="settings-grid">
+          <div id="settingsSaveLibraryCard" class="dashboard-card settings-card settings-card-important">
+            <div class="settings-card-header">
+              <div>
+                <div class="app-main-kicker">Storage</div>
+                <h3>Primary Save Library</h3>
+              </div>
+            </div>
+
+            <p class="settings-support-copy">
+              Create or choose one folder for the app's managed saves. Do not select an emulator's
+              live save folder here—the app keeps that separate to protect your stored runs.
+            </p>
+
+            <div class="settings-form-group">
+              <label for="mainLibraryInput">Location 1: all stored saves</label>
+              <div class="settings-inline-picker">
+                <input id="mainLibraryInput" placeholder="Choose your main save library folder" />
+                <button id="browseMainLibrary" class="secondary">Browse</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-card settings-card">
+            <div class="settings-card-header">
+              <div>
+                <div class="app-main-kicker">Profile</div>
+                <h3>Local Account</h3>
+              </div>
+            </div>
+
+            <div class="settings-form-group">
+              <label for="profileNameInput">Display name</label>
+              <input id="profileNameInput" placeholder="e.g. Ash" />
+            </div>
+          </div>
+
+          <div id="settingsRoutesCard" class="dashboard-card settings-card">
+            <div class="settings-card-header">
+              <div>
+                <div class="app-main-kicker">Citra</div>
+                <h3>Game-specific Save Routing</h3>
+              </div>
+            </div>
+
+            <p class="settings-support-copy">
+              Choose the folder containing the save currently read by each game. For Citra this is
+              normally the title's save-data folder containing a file named <strong>main</strong>.
+              Choose the folder, not the file itself.
+            </p>
+
+            <div class="settings-form-group">
+              <label for="citraOrasSaveInput">ORAS active save route</label>
+              <div class="settings-inline-picker">
+                <input id="citraOrasSaveInput" placeholder="Choose the active save folder for ORAS" />
+                <button id="browseCitraOrasSave" class="secondary">Browse</button>
+              </div>
+            </div>
+
+            <div class="settings-form-group">
+              <label for="citraXySaveInput">X / Y active save route</label>
+              <div class="settings-inline-picker">
+                <input id="citraXySaveInput" placeholder="Choose the active save folder for X / Y" />
+                <button id="browseCitraXySave" class="secondary">Browse</button>
+              </div>
+            </div>
+
+            <div class="settings-form-group">
+              <label for="citraSunMoonSaveInput">Sun / Moon active save route</label>
+              <div class="settings-inline-picker">
+                <input id="citraSunMoonSaveInput" placeholder="Choose the active save folder for Sun / Moon" />
+                <button id="browseCitraSunMoonSave" class="secondary">Browse</button>
+              </div>
+            </div>
+
+            <div class="settings-form-group">
+              <label for="citraUsumSaveInput">Ultra Sun / Ultra Moon active save route</label>
+              <div class="settings-inline-picker">
+                <input id="citraUsumSaveInput" placeholder="Choose the active save folder for Ultra Sun / Ultra Moon" />
+                <button id="browseCitraUsumSave" class="secondary">Browse</button>
+              </div>
+            </div>
+
+            <hr />
+
+            <div class="settings-form-group">
+              <label for="customCitraGameNameInput">Add your own game</label>
+              <input id="customCitraGameNameInput" placeholder="e.g. ORAS Randomizer" />
+            </div>
+
+            <div class="settings-form-group">
+              <label for="customCitraGamePathInput">Custom game active save route</label>
+              <div class="settings-inline-picker">
+                <input id="customCitraGamePathInput" placeholder="Choose the active save folder for this custom game" />
+                <button id="browseCustomCitraGamePath" class="secondary">Browse</button>
+              </div>
+            </div>
+
+            <div class="dashboard-actions">
+              <button id="addCustomCitraGameButton" class="secondary">Add Game</button>
+            </div>
+
+            <div id="customCitraGamesList" class="registered-emulator-list"></div>
+          </div>
+
+          <div id="settingsEmulatorsCard" class="dashboard-card settings-card">
+            <div class="settings-card-header">
+              <div>
+                <div class="app-main-kicker">Launchers</div>
+                <h3>Registered Emulators</h3>
+              </div>
+            </div>
+
+            <p class="settings-support-copy">
+              Add each emulator once here, then choose which one to start from the active save
+              screen after a save has been loaded.
+            </p>
+
+            <div class="settings-form-group">
+              <label for="emulatorNameInput">Emulator name</label>
+              <input id="emulatorNameInput" placeholder="e.g. Citra Canary or melonDS" />
+            </div>
+
+            <div class="settings-form-group">
+              <label for="emulatorExecutableInput">Executable path</label>
+              <div class="settings-inline-picker">
+                <input id="emulatorExecutableInput" placeholder="Choose the emulator app or executable" />
+                <button id="browseEmulatorExecutable" class="secondary">Browse</button>
+              </div>
+            </div>
+
+            <div class="dashboard-actions">
+              <button id="addEmulatorButton" class="primary">Add Emulator</button>
+            </div>
+
+            <div id="registeredEmulatorList" class="registered-emulator-list"></div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen-library" class="screen">
+  <div class="setup-container">
+    <div class="setup-card">
+      <div class="setup-topbar">
+        <button id="libraryBack" class="page-back-button secondary" type="button" aria-label="Go back">
+          <span aria-hidden="true">←</span><span>Back</span>
+        </button>
+        <label class="theme-toggle-pill">
+          <div class="toggle">
+            <input type="checkbox" class="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </div>
+          <span>Dark mode</span>
+        </label>
+      </div>
+
+      <div class="setup-step">Step 1 of 2</div>
+      <div class="setup-heading">
+        <h1>Where are your save files stored?</h1>
+        <p class="description">Select the folder where you keep your Pokémon save files.</p>
+      </div>
+
+      <div class="folder-picker">
+        <button id="browseLibrary">Browse Folder</button>
+        <input id="libraryInput" placeholder="Paste save library path" />
+      </div>
+
+      <p class="setup-hint">
+        Pick the folder where your run files live so the app can list, switch, and save them cleanly.
+      </p>
+
+      <div id="libraryStatus" class="selected-path"></div>
+
+      <div class="actions setup-actions">
+        <button id="libraryNext" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 4 -->
+<div id="screen-emulator" class="screen">
+  <div class="setup-container">
+    <div class="setup-card">
+      <div class="setup-topbar">
+        <button id="emulatorBack" class="page-back-button secondary" type="button" aria-label="Go back">
+          <span aria-hidden="true">←</span><span>Back</span>
+        </button>
+        <label class="theme-toggle-pill">
+          <div class="toggle">
+            <input type="checkbox" class="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </div>
+          <span>Dark mode</span>
+        </label>
+      </div>
+
+      <div class="setup-step">Step 2 of 2</div>
+      <div class="setup-heading">
+        <h1>Where does your emulator store the active save?</h1>
+        <p class="description">
+          Select the folder where the emulator expects the active save file.
+          The selected save will be copied here and renamed to <strong>main</strong>.
+        </p>
+      </div>
+
+      <div class="folder-picker">
+        <button id="browseEmulator">Browse Folder</button>
+        <input id="emulatorInput" placeholder="Paste emulator save folder path" />
+      </div>
+
+      <p class="setup-hint">
+        This is usually the folder your emulator reads from while you are actively playing.
+      </p>
+
+      <div id="emulatorStatus" class="selected-path"></div>
+
+      <div class="actions setup-actions">
+        <button id="emulatorNext" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 5 -->
+<div id="screen-select" class="screen">
+
+  <div class="screen-page-topbar">
+    <button id="selectBack" class="page-back-button secondary" type="button" aria-label="Go back">
+      <span aria-hidden="true">←</span><span>Back</span>
+    </button>
+    <label class="theme-toggle-pill">
+      <div class="toggle">
+        <input type="checkbox" class="dark-mode-toggle" />
+        <span class="toggle-slider"></span>
+      </div>
+      <span>Dark mode</span>
+    </label>
+  </div>
+
+  <div class="screen-header">
+    <div>
+      <h1>Select a Save</h1>
+      <p>Choose which save you want to load into the emulator.</p>
+    </div>
+  </div>
+
+  <div class="screen-select-layout">
+
+    <div class="select-main">
+
+      <div class="toolbar-card">
+        <div class="toolbar">
+          <input id="saveSearch" placeholder="Search saves…" />
+
+          <label class="autosave-toggle">
+            <div class="toggle">
+              <input type="checkbox" id="autosaveToggle" checked />
+              <span class="toggle-slider"></span>
+            </div>
+            <span>Autosave on switch</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="save-grid-card">
+        <div id="saveGrid" class="save-grid"></div>
+      </div>
+
+      <div class="actions">
+        <button id="selectNext" class="primary" disabled>Next</button>
+      </div>
+
+    </div>
+
+    <div class="select-panel">
+      <h3>Save Details</h3>
+
+      <img id="editSpritePreview" />
+
+      <p id="detailSaveName" class="detail-save-name"></p>
+
+      <div class="sprite-picker">
+        <input id="spriteSearchInput" placeholder="Search Pokémon" />
+        <button id="applySpriteButton">Apply Sprite</button>
+      </div>
+
+      <div class="save-assignment-card">
+        <label for="saveGameAssignmentSelect">Load this save as</label>
+        <select id="saveGameAssignmentSelect">
+          <option value="">Select game</option>
+        </select>
+        <details id="saveGameAssignmentRouteDetails" class="save-assignment-route">
+          <summary aria-controls="saveGameAssignmentRouteContent">
+            <span>Active route</span>
+            <svg
+              class="save-assignment-route-icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 16 16">
+              <path d="M4 6l4 4 4-4"></path>
+            </svg>
+          </summary>
+          <div id="saveGameAssignmentRouteContent" class="save-assignment-route-content">
+            <span id="saveGameAssignmentRoute">Not set</span>
+          </div>
+        </details>
+      </div>
+
+      <button id="renameSaveButton">Rename Save</button>
+      <button id="duplicateSaveButton">Duplicate Save</button>
+      <button id="deleteSaveButton" class="delete-btn">Delete Save</button>
+
+      <hr />
+
+      <div class="detail-meta">
+        <div><strong>Last Modified:</strong> <span id="detailLastModified">—</span></div>
+        <div><strong>Size:</strong> <span id="detailSize">—</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Screen 5 -->
+<div id="screen-active" class="screen">
+  <div class="screen-page-topbar">
+    <button id="activeBack" class="page-back-button secondary" type="button" aria-label="Go back to saves">
+      <span aria-hidden="true">←</span><span>Back to Saves</span>
+    </button>
+    <label class="theme-toggle-pill">
+      <div class="toggle">
+        <input type="checkbox" class="dark-mode-toggle" />
+        <span class="toggle-slider"></span>
+      </div>
+      <span>Dark mode</span>
+    </label>
+  </div>
+  <h1 id="activeSaveTitle"></h1>
+
+  <div class="session-layout">
+
+    <div class="session-card">
+      <h3>Active Save Details</h3>
+
+      <img id="activeSaveSprite" class="active-sprite" />
+      <h2 id="activeSaveName" class="active-save-name"></h2>
+
+      <div class="active-meta">
+        <div><strong>Last Modified:</strong> <span id="activeLastModified">—</span></div>
+        <div><strong>Size:</strong> <span id="activeSize">—</span></div>
+      </div>
+
+      <div class="actions" style="margin-top:20px;">
+        <button id="saveGameButton" class="primary">Save Game</button>
+      </div>
+
+      <div class="active-launcher-panel">
+        <label for="activeEmulatorSelect">Start emulator with this save active</label>
+        <div class="active-launcher-row">
+          <select id="activeEmulatorSelect">
+            <option value="">Select emulator</option>
+            <option value="__manage__">Set up or manage emulators…</option>
+          </select>
+          <button id="startEmulatorButton" class="secondary" disabled>Start Emulator</button>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="soullink-controls">
+        <button id="enterSoulLinkButton" class="secondary">
+          Enter Soul Link
+        </button>
+        <button id="enterNuzlockeButton" class="secondary">
+          Enter Nuzlocke
+        </button>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <h3>Session <span class="status-pill">Active</span></h3>
+      <p>
+        This save is currently loaded in the emulator.
+        Any progress will be written back when you press <strong>Save Game</strong>.
+      </p>
+      <hr />
+      <p>Use the back arrow above whenever you want to choose a different save.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Screen 6 -->
+<div id="screen-nuzlocke" class="screen">
+
+  <div class="soullink-header">
+    <div class="page-title-group">
+      <button id="nuzlockeExit" class="page-back-button secondary" type="button" aria-label="Go back to active save">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Nuzlocke Manager</h1>
+    </div>
+    <div class="soullink-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="soullink-footer" aria-label="Nuzlocke actions">
+    <button id="nuzlockeAddPokemon">Add Pokémon</button>
+    <button id="nuzlockeEditPokemon">Edit Pokémon</button>
+    <button id="nuzlockeGraveyard">Graveyard</button>
+  </div>
+
+  <div class="soullink-layout">
+
+    <div class="soullink-party-area">
+      <h2>Party</h2>
+      <div id="nuzlockePartyGrid" class="nuzlocke-party-grid"></div>
+    </div>
+
+    <div class="soullink-box-area">
+      <div class="box-header">
+        <h2>Box</h2>
+      </div>
+      <div id="nuzlockeBoxGrid" class="nuzlocke-box-grid"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Screen 7 -->
+<div id="screen-soullink" class="screen">
+
+  <div class="soullink-header">
+    <div class="page-title-group">
+      <button id="soullinkExit" class="page-back-button secondary" type="button" aria-label="Go back to active save">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Soul Link Manager</h1>
+    </div>
+    <div class="soullink-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="soullink-footer" aria-label="Soul Link actions">
+    <button id="soullinkAddPair">Add New Pair</button>
+    <button id="soullinkEditPairs">Edit Pairs</button>
+    <button id="soullinkGraveyard">Graveyard</button>
+  </div>
+
+  <div class="soullink-layout">
+
+    <div class="soullink-party-area">
+      <h2>Party</h2>
+      <div id="soullinkPartyGrid" class="soullink-party-grid"></div>
+    </div>
+
+    <div class="soullink-box-area">
+      <div class="box-header">
+        <h2>Box</h2>
+      </div>
+      <div id="soullinkBoxGrid" class="soullink-box-grid"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Soul Link Graveyard -->
+<div id="screen-soullink-graveyard" class="screen">
+  <div class="screen-header">
+    <div>
+      <button id="soullinkGraveyardBack" class="page-back-button secondary" type="button" aria-label="Go back">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Soul Link Graveyard</h1>
+      <p>Review or permanently remove fallen pairs.</p>
+    </div>
+    <div class="screen-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="graveyard-panel">
+    <div id="soullinkGraveyardGrid" class="graveyard-grid"></div>
+  </div>
+</div>
+
+<!-- Nuzlocke Graveyard -->
+<div id="screen-nuzlocke-graveyard" class="screen">
+  <div class="screen-header">
+    <div>
+      <button id="nuzlockeGraveyardBack" class="page-back-button secondary" type="button" aria-label="Go back">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Nuzlocke Graveyard</h1>
+      <p>Review or permanently remove fallen Pokémon.</p>
+    </div>
+    <div class="screen-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="graveyard-panel">
+    <div id="nuzlockeGraveyardGrid" class="graveyard-grid"></div>
+  </div>
+</div>
+
+<!-- Screen 8 -->
+<div id="screen-addnuzlocke" class="screen">
+
+  <div class="screen-header">
+    <div>
+      <button id="addNuzlockeBack" class="page-back-button secondary" type="button" aria-label="Go back">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Add Nuzlocke Pokemon</h1>
+    </div>
+    <div class="screen-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="screen-select-layout">
+    <div class="select-main">
+
+      <div class="toolbar-card">
+        <div class="form-group">
+          <label>Where it was Caught</label>
+          <input id="nuzlockeLocationInput" placeholder="e.g. Route 101" />
+        </div>
+      </div>
+
+      <div class="save-grid-card">
+        <div class="pair-players single-pokemon-layout">
+          <div class="player-column single-pokemon-column">
+            <h3>Pokemon</h3>
+            <img id="nuzlockeSpritePreview" class="pair-sprite-preview" />
+            <div id="nuzlockeTypesPreview" class="pokemon-types-preview"></div>
+            <input id="nuzlockeSearchInput" placeholder="Search Pokemon" />
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="nuzlockeStatusSelect">
+            <option value="party">Party</option>
+            <option value="box">Box</option>
+            <option value="dead">Dead</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:20px;">
+        <button id="confirmAddNuzlockePokemon" class="primary">Add Pokemon</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Screen 9 -->
+<div id="screen-addpair" class="screen">
+
+  <div class="screen-header">
+    <div>
+      <button id="addPairBack" class="page-back-button secondary" type="button" aria-label="Go back">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Add Soul Link Pair</h1>
+    </div>
+    <div class="screen-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="screen-select-layout">
+    <div class="select-main">
+
+      <div class="toolbar-card">
+        <div class="form-group">
+          <label>Where it was Caught</label>
+          <input id="pairLocationInput" placeholder="e.g. Route 101" />
+        </div>
+      </div>
+
+      <div class="save-grid-card">
+        <div class="pair-players">
+
+          <div class="player-column">
+            <h3>Player 1 Pokémon</h3>
+            <img id="player1SpritePreview" class="pair-sprite-preview" />
+            <div id="player1TypesPreview" class="pokemon-types-preview"></div>
+            <input id="player1SearchInput" placeholder="Search Pokémon" />
+          </div>
+
+          <div class="player-column">
+            <h3>Player 2 Pokémon</h3>
+            <img id="player2SpritePreview" class="pair-sprite-preview" />
+            <div id="player2TypesPreview" class="pokemon-types-preview"></div>
+            <input id="player2SearchInput" placeholder="Search Pokémon" />
+          </div>
+
+        </div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="pairStatusSelect">
+            <option value="party">Party</option>
+            <option value="box">Box</option>
+            <option value="dead">Dead</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:20px;">
+        <button id="confirmAddPair" class="primary">Add Pair</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Screen 10 -->
+<div id="screen-editnuzlocke" class="screen">
+
+  <div class="screen-header">
+    <div>
+      <button id="editNuzlockeBack" class="page-back-button secondary" type="button" aria-label="Go back">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Edit Nuzlocke Pokemon</h1>
+    </div>
+    <div class="screen-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="screen-select-layout">
+    <div class="select-main">
+
+      <div class="toolbar-card">
+        <div class="edit-pairs-toolbar">
+          <input id="editNuzlockeSearchInput" placeholder="Search by Pokemon or location" />
+
+          <select id="editNuzlockeFilter">
+            <option value="all">All Pokemon</option>
+            <option value="party">Party</option>
+            <option value="box">Box</option>
+            <option value="dead">Graveyard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="save-grid-card">
+        <div id="editNuzlockeList" class="edit-pairs-list"></div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="edit-move-panel">
+          <div>
+            <label for="editNuzlockeTargetSelect">Move selected Pokemon to</label>
+            <select id="editNuzlockeTargetSelect">
+              <option value="party">Party</option>
+              <option value="box">Box</option>
+              <option value="dead">Graveyard</option>
+            </select>
+          </div>
+
+          <button id="confirmMoveNuzlockePokemon" class="primary">Move Selected</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Screen 11 -->
+<div id="screen-editpairs" class="screen">
+
+  <div class="screen-header">
+    <div>
+      <button id="editPairsBack" class="page-back-button secondary" type="button" aria-label="Go back">
+        <span aria-hidden="true">←</span><span>Back</span>
+      </button>
+      <h1>Edit Soul Link Pairs</h1>
+    </div>
+    <div class="screen-header-actions">
+      <label class="theme-toggle-pill">
+        <div class="toggle">
+          <input type="checkbox" class="dark-mode-toggle" />
+          <span class="toggle-slider"></span>
+        </div>
+        <span>Dark mode</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="screen-select-layout">
+    <div class="select-main">
+
+      <div class="toolbar-card">
+        <div class="edit-pairs-toolbar">
+          <input id="editPairsSearchInput" placeholder="Search by Pokemon or location" />
+
+          <select id="editPairsFilter">
+            <option value="all">All Pairs</option>
+            <option value="party">Party</option>
+            <option value="box">Box</option>
+            <option value="dead">Graveyard</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="editPairEditorCard" class="toolbar-card edit-pair-editor-card" hidden>
+        <form id="editPairForm">
+          <div class="edit-pair-editor-header">
+            <div>
+              <span class="edit-pair-editor-kicker">Editing pair</span>
+              <h2 id="editPairEditorTitle">Update Pokémon</h2>
+            </div>
+            <button id="cancelEditPair" type="button" class="secondary">Cancel</button>
+          </div>
+
+          <div class="edit-pair-editor-details">
+            <div class="form-group">
+              <label for="editPairLocationInput">Where it was caught</label>
+              <input id="editPairLocationInput" placeholder="e.g. Route 101" />
+            </div>
+
+            <div class="form-group">
+              <label for="editPairStatusSelect">Current location</label>
+              <select id="editPairStatusSelect">
+                <option value="party">Party</option>
+                <option value="box">Box</option>
+                <option value="dead">Graveyard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="edit-pair-editor-members">
+            <div class="player-column edit-pair-editor-member">
+              <label for="editPairPlayer1SearchInput">Player 1 Pokémon</label>
+              <img id="editPairPlayer1SpritePreview" class="pair-sprite-preview" alt="" />
+              <div id="editPairPlayer1TypesPreview" class="pokemon-types-preview"></div>
+              <input id="editPairPlayer1SearchInput" placeholder="Search Pokémon" autocomplete="off" />
+            </div>
+
+            <div class="player-column edit-pair-editor-member">
+              <label for="editPairPlayer2SearchInput">Player 2 Pokémon</label>
+              <img id="editPairPlayer2SpritePreview" class="pair-sprite-preview" alt="" />
+              <div id="editPairPlayer2TypesPreview" class="pokemon-types-preview"></div>
+              <input id="editPairPlayer2SearchInput" placeholder="Search Pokémon" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="edit-pair-editor-actions">
+            <span id="editPairSaveStatus" role="status" aria-live="polite"></span>
+            <button id="saveEditedPair" type="submit" class="primary">Save Pair</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="save-grid-card">
+        <div id="editPairsList" class="edit-pairs-list"></div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="edit-move-panel">
+          <div>
+            <label for="editPairsTargetSelect">Move selected pairs to</label>
+            <select id="editPairsTargetSelect">
+              <option value="party">Party</option>
+              <option value="box">Box</option>
+              <option value="dead">Graveyard</option>
+            </select>
+          </div>
+
+          <button id="confirmMovePairs" class="primary">Move Selected</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<dialog id="setupGuideDialog" class="app-dialog setup-guide-dialog" aria-labelledby="setupGuideTitle">
+  <div class="setup-guide-content">
+    <div class="app-dialog-header">
+      <div>
+        <span class="app-main-kicker">First-time setup</span>
+        <h2 id="setupGuideTitle">Three things connect your saves to a game</h2>
+      </div>
+      <button id="closeSetupGuide" type="button" class="secondary" aria-label="Close setup guide">✕</button>
+    </div>
+
+    <p class="setup-guide-intro">
+      These locations are deliberately kept separate so your named backups stay safe while the
+      emulator reads only the save you have made active.
+    </p>
+
+    <ol class="setup-guide-steps">
+      <li>
+        <span>1</span>
+        <div><strong>Save library</strong><p>Choose or create a folder where all named saves will be stored.</p></div>
+      </li>
+      <li>
+        <span>2</span>
+        <div><strong>Game save route</strong><p>Choose the live folder used by each game. In Citra, it normally contains the file named <em>main</em>.</p></div>
+      </li>
+      <li>
+        <span>3</span>
+        <div><strong>Emulator application</strong><p>Register the emulator app on macOS or its .exe on Windows so it can be launched from an active save.</p></div>
+      </li>
+    </ol>
+
+    <div class="setup-guide-note">
+      After saving these settings, use <strong>Manage Saves</strong> to import a game-created save,
+      assign it to a game, make it active, and start the emulator.
+    </div>
+
+    <div class="app-dialog-actions">
+      <button id="setupGuideLater" type="button" class="secondary">I’ll do this later</button>
+      <button id="setupGuideStart" type="button" class="primary">Start Setup</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="newSaveDialog" class="app-dialog" aria-labelledby="newSaveDialogTitle">
+  <form id="newSaveForm">
+    <div class="app-dialog-header">
+      <div>
+        <span class="app-main-kicker">New managed run</span>
+        <h2 id="newSaveDialogTitle">Add Save</h2>
+      </div>
+      <button id="closeNewSaveDialog" type="button" class="secondary" aria-label="Close">✕</button>
+    </div>
+
+    <p id="newSaveContext" class="app-dialog-context"></p>
+
+    <div class="form-group">
+      <label for="newSaveNameInput">Save name</label>
+      <input id="newSaveNameInput" autocomplete="off" placeholder="e.g. Scarlet Nuzlocke" required />
+    </div>
+
+    <div class="form-group">
+      <label for="newSaveSourceInput">Game-created save file</label>
+      <div class="settings-inline-picker">
+        <input id="newSaveSourceInput" readonly placeholder="Choose a save file or an emulator's main file" required />
+        <button id="browseNewSaveSource" type="button" class="secondary">Browse</button>
+      </div>
+    </div>
+
+    <p class="app-dialog-help">
+      Pokémon save files contain game-specific data, so the app copies a valid file instead of
+      creating an empty one. For Ryujinx and Citra, choose the current file named <strong>main</strong>,
+      or choose another save to use as a fresh template.
+    </p>
+
+    <p id="newSaveStatus" class="app-dialog-status" role="status" aria-live="polite"></p>
+
+    <div class="app-dialog-actions">
+      <button id="cancelNewSave" type="button" class="secondary">Cancel</button>
+      <button id="createNewSave" type="submit" class="primary">Add Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="renderer.js"></script>
+</body>
+</html>
